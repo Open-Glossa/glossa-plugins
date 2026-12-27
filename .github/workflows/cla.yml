@@ -9,11 +9,13 @@ on:
   pull_request_target:
     types: [opened, synchronize, closed]
 
+# Only what the action uses. contents: write is for the signatures branch. actions is read-only on
+# purpose: with write, this token could start the other workflows. So after someone signs by comment, a
+# failed CLA check stays red until it is re-run by hand or they push again.
 permissions:
   contents: write
   pull-requests: write
-  actions: write
-  statuses: write
+  actions: read
 
 jobs:
   cla:
@@ -21,7 +23,9 @@ jobs:
     if: ((github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA') || github.event_name == 'pull_request_target')
     steps:
       - name: CLA Assistant
-        uses: contributor-assistant/github-action@v2.6.1
+        # v2.6.1, pinned to its commit so a moved tag changes nothing. The project was archived in March
+        # 2026, so it gets no more fixes.
+        uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
