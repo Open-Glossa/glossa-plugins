@@ -1,6 +1,8 @@
 # Contributor License Agreement check (CLA Assistant Lite). A contributor signs once by commenting on
 # their pull request; signatures are kept in signatures/cla.json on the cla-signatures branch of this
 # repository, so only GITHUB_TOKEN is needed. This workflow never checks out or runs the pull request's code.
+# GitHub blocks pull_request_target in public repositories unless an Actions policy allows it (Settings,
+# Actions, Policies; limit it to this file). Without the policy every run ends in startup_failure.
 name: CLA
 
 on:
