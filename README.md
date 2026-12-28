@@ -32,7 +32,7 @@ download to the SHA-256 in the reviewed index, so a file that changes after revi
 3. Put that zip on a release of your own repository (a public GitHub release), so its address looks like
    `https://github.com/you/your-plugin/releases/download/v1.0.0/your-plugin-1.0.0.zip`.
 4. Open a pull request here that adds your entry to `index.json`. The first time, sign the contributor agreement
-   (`CLA.md`) by commenting `I have read the CLA Document and I hereby sign the CLA` on the pull request. Its `id`, `name`, `kind`, `version`, `licence`,
+   (`CLA.md`) by commenting `I have read the CLA Document and I hereby sign the CLA` on the pull request. Its `id`, `name`, `kind`, `version`, `author`, `licence`,
    `minGlossa` and `permissions` must match your `plugin.json`.
 5. A free check runs on the pull request: the index against the schema, the licence against
    `allowed-licences.json`, every permission against the ones Glossa knows, and the download's size and SHA-256.

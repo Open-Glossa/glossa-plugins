@@ -11,8 +11,8 @@
 //   - the licence is on the list in allowed-licences.json;
 //   - every permission is one Glossa knows;
 //   - the download's size and SHA-256 are the ones the index says;
-//   - the zip's plugin.json has the same id, kind, version and permissions as the entry, and the same licence and
-//     minimum Glossa version, and holds no file name that goes outside the plugin's folder.
+//   - the zip's plugin.json has the same id, kind, version and permissions as the entry, and the same author, licence
+//     and minimum Glossa version, and holds no file name that goes outside the plugin's folder.
 // It prints one line per problem and exits 1 when there is any. It never needs a secret.
 
 import { createHash } from "node:crypto";
@@ -72,7 +72,7 @@ export function checkEntryAgainstZip(entry, zipBytes) {
   } catch (e) {
     return [...problems, `plugin.json is not valid JSON: ${e.message}`];
   }
-  for (const k of ["id", "kind", "version", "licence", "minGlossa"]) {
+  for (const k of ["id", "kind", "version", "author", "licence", "minGlossa"]) {
     const field = k === "licence" ? "licence" : k;
     if (m[field] !== entry[k]) problems.push(`plugin.json says ${k} ${JSON.stringify(m[field])}, the index says ${JSON.stringify(entry[k])}`);
   }
