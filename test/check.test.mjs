@@ -58,6 +58,12 @@ test("a licence expression passes when every name is allowed", async () => {
   assert.deepEqual(await checkIndex(setup((i) => { i.plugins[0].licence = "MIT OR Apache-2.0"; })).then((p) => p.filter((x) => /not on the list/.test(x))), []);
 });
 
+test("closed source is allowed on its own, not inside an expression", async () => {
+  const refused = async (licence) => (await checkIndex(setup((i) => { i.plugins[0].licence = licence; }))).some((x) => /not on the list/.test(x));
+  assert.equal(await refused("LicenseRef-Proprietary"), false);
+  assert.equal(await refused("MIT OR LicenseRef-Proprietary"), true);
+});
+
 test("a missing local download is reported, not fetched", async () => {
   const s = setup();
   const problems = await checkIndex({ ...s, assetsDir: tmpdir() + "/nothing-here" });
