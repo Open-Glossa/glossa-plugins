@@ -39,7 +39,12 @@ export function knownPermission(p) {
   return !!host && HOST.test(host[1]) && !/^\d+(\.\d+){3}$/.test(host[1]);
 }
 
+// A closed source plugin says this and nothing else, so that Glossa can label it "Closed source".
+export const CLOSED_SOURCE = "LicenseRef-Proprietary";
+
 export function licenceAllowed(licence, allowed) {
+  if (licence === CLOSED_SOURCE) return allowed.includes(CLOSED_SOURCE);
+  if (licence.includes(CLOSED_SOURCE)) return false;
   const names = licence.split(/\s+(?:AND|OR|WITH)\s+/);
   return names.length > 0 && names.every((n) => allowed.includes(n));
 }
